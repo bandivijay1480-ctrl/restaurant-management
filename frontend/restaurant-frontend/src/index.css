@@ -1,0 +1,1333 @@
+
+/* ============================= */
+/* GLOBAL STYLES */
+/* ============================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f8f8f8;
+  color: #222;
+}
+
+
+/* ============================= */
+/* NAVBAR */
+/* ============================= */
+
+.navbar {
+  width: 100%;
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 35px;
+  background-color: #222;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-title {
+  color: orange;
+  font-size: 25px;
+  white-space: nowrap;
+  margin: 0;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+  color: orange;
+}
+
+.navbar .logout-btn {
+  width: auto;
+  height: 34px;
+  min-height: 34px;
+  padding: 6px 15px;
+  margin: 0;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar .logout-btn:hover {
+  background: #b02a37;
+}
+
+/* ============================= */
+/* TABLET AND MOBILE */
+/* ============================= */
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title logout"
+      "links links";
+    gap: 15px;
+    padding: 15px;
+  }
+
+  .navbar-title {
+    grid-area: title;
+    font-size: 20px;
+  }
+
+  .navbar-links {
+    grid-area: links;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .navbar-links a {
+    font-size: 14px;
+  }
+
+  .navbar .logout-btn {
+    grid-area: logout;
+    justify-self: end;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .navbar {
+    padding: 12px;
+    gap: 13px;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .navbar-links {
+    gap: 13px;
+  }
+
+  .navbar-links a {
+    font-size: 13px;
+  }
+}
+
+/* ============================= */
+/* HERO SECTION */
+/* ============================= */
+
+.hero {
+  min-height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #292929, #555);
+  color: white;
+}
+
+.hero-content {
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-size: 45px;
+  margin-bottom: 20px;
+  color: orange;
+}
+
+.hero p {
+  font-size: 19px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.explore-btn {
+  display: inline-block;
+  background-color: orange;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.explore-btn:hover {
+  background-color: darkorange;
+  transform: scale(1.05);
+}
+
+/* ============================= */
+/* ABOUT SECTION */
+/* ============================= */
+
+.about {
+  padding: 60px 20px;
+  text-align: center;
+  background-color: #fff;
+}
+
+.about h2 {
+  font-size: 30px;
+  margin-bottom: 20px;
+  color: #222;
+}
+
+.about p {
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #555;
+  font-size: 17px;
+}
+
+/* ============================= */
+/* MENU SECTION */
+/* ============================= */
+
+.menu {
+  padding: 60px 30px;
+  background-color: #f8f8f8;
+  text-align: center;
+}
+
+.menu > h2 {
+  font-size: 35px;
+  margin-bottom: 35px;
+  color: #222;
+}
+
+/* Search Box */
+
+.search-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.search-box input,
+.search-box select {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  outline: none;
+}
+
+.search-box input {
+  width: 280px;
+}
+
+.search-box input:focus,
+.search-box select:focus {
+  border-color: orange;
+}
+
+.search-box button {
+  padding: 12px 22px;
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background-color: darkorange;
+}
+
+.search-box button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Available Filter */
+
+.available-filter {
+  margin-bottom: 30px;
+}
+
+.available-filter label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.available-filter input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* Menu Container */
+
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 320px));
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.menu-card {
+  width: 100%;
+  max-width: 320px;
+  box-sizing: border-box;
+}
+.search-box select {
+  padding-right: 35px;
+  background-position: right 12px center;
+}
+
+/* Food Card */
+
+.menu-card {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.menu-card h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.menu-card p {
+  color: #555;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.menu-card h4 {
+  color: darkorange;
+  font-size: 21px;
+  margin: 12px 0;
+}
+
+.menu-card span {
+  display: inline-block;
+  background-color: #eee;
+  color: #333;
+  padding: 6px 12px;
+  border-radius: 15px;
+  font-size: 13px;
+  margin: 8px 0;
+}
+
+/* Availability Status */
+
+.available {
+  color: green !important;
+  font-weight: bold;
+}
+
+.not-available {
+  color: red !important;
+  font-weight: bold;
+}
+
+/* Edit Button */
+
+.edit-btn {
+  width: 48%;
+  padding: 10px;
+  margin: 5px 1%;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Delete Button */
+
+.delete-btn {
+  width: 48%;
+  padding: 10px;
+  margin: 5px 1%;
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: darkred;
+}
+
+/* View Details Button */
+
+.view-btn {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.view-btn:hover {
+  background-color: #0056b3;
+}
+
+/* ============================= */
+/* FOOD DETAILS POPUP */
+/* ============================= */
+
+.food-modal {
+  position: fixed !important;
+  inset: 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: rgba(0, 0, 0, 0.75) !important;
+  z-index: 9999 !important;
+  padding: 15px !important;
+}
+
+.food-modal .food-modal-content {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 450px !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  background: white !important;
+  padding: 25px !important;
+  border-radius: 15px !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.food-modal .food-modal-content img {
+  display: block !important;
+  width: 100% !important;
+  height: 220px !important;
+  object-fit: cover !important;
+  margin: 0 auto 15px !important;
+  border-radius: 10px !important;
+}
+
+.food-modal .food-modal-content h2,
+.food-modal .food-modal-content h3,
+.food-modal .food-modal-content p {
+  display: block !important;
+  width: 100% !important;
+  margin: 12px 0 !important;
+  text-align: center !important;
+}
+
+.food-modal .food-modal-content .close-modal {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: 35px !important;
+  height: 35px !important;
+  padding: 0 !important;
+  background: red !important;
+  color: white !important;
+  border-radius: 50% !important;
+  font-size: 24px !important;
+}
+
+.food-modal .food-modal-content button:last-child {
+  display: block !important;
+  width: 100% !important;
+  margin-top: 15px !important;
+  padding: 10px !important;
+  background: #555 !important;
+  color: white !important;
+  border-radius: 6px !important;
+}
+
+/* ============================= */
+/* ADD FOOD SECTION */
+/* ============================= */
+
+.add-food {
+  padding: 60px 20px;
+  background-color: #f5f5f5;
+  text-align: center;
+}
+
+.add-food h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #222;
+}
+
+.add-food form {
+  max-width: 550px;
+  margin: auto;
+  background-color: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+.add-food input:not([type="checkbox"]),
+.add-food textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+.add-food input:focus,
+.add-food textarea:focus {
+  border-color: orange;
+}
+
+.add-food textarea {
+  height: 110px;
+  resize: vertical;
+}
+
+.add-food form label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.add-food form input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.add-food button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.add-food button:hover {
+  background-color: darkorange;
+}
+
+.add-food button[type="button"] {
+  background-color: #666;
+}
+
+.add-food button[type="button"]:hover {
+  background-color: #444;
+}
+
+/* ============================= */
+/* LOADING AND ERROR */
+/* ============================= */
+
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  font-size: 22px;
+  font-weight: bold;
+  color: darkorange;
+}
+
+.error-message {
+  text-align: center;
+  padding: 50px 20px;
+  color: red;
+  font-size: 18px;
+}
+
+.error-message button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.error-message button:hover {
+  background-color: darkorange;
+}
+
+/* ============================= */
+/* BACK TO TOP BUTTON */
+/* ============================= */
+
+.back-to-top {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  width: 45px;
+  height: 45px;
+  background-color: orange;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: 0.3s;
+}
+
+.back-to-top:hover {
+  background-color: darkorange;
+  transform: translateY(-5px);
+}
+
+/* ============================= */
+/* SECTION SCROLL SPACING */
+/* ============================= */
+
+#home,
+#menu,
+#about,
+#contact {
+  scroll-margin-top: 80px;
+}
+
+/* ============================= */
+/* FOOTER SECTION */
+/* ============================= */
+
+.footer {
+  background-color: #222;
+  color: white;
+  text-align: center;
+  padding: 40px 20px 20px;
+  margin-top: 40px;
+}
+
+.footer h2 {
+  color: orange;
+  margin-bottom: 15px;
+  font-size: 26px;
+}
+
+.footer p {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.footer-contact {
+  margin: 25px 0;
+}
+
+.copyright {
+  border-top: 1px solid #555;
+  padding-top: 20px;
+  margin-top: 20px;
+  color: #bbb;
+}
+
+/* ============================= */
+/* LOGIN AND REGISTRATION */
+/* ============================= */
+
+.login-section {
+  padding: 55px 20px;
+  background: linear-gradient(135deg, #fff7e8, #fff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  border-top: 5px solid orange;
+}
+
+.login-form h2 {
+  font-size: 28px;
+  color: #222;
+  margin-bottom: 25px;
+}
+
+.login-form input {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s;
+}
+
+.login-form input:focus {
+  border-color: orange;
+  box-shadow: 0 0 5px rgba(255, 165, 0, 0.3);
+}
+
+.login-form > button[type="submit"] {
+  width: 100%;
+  padding: 14px;
+  background: orange;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-form > button[type="submit"]:hover {
+  background: darkorange;
+  transform: translateY(-2px);
+}
+
+.login-form p {
+  margin-top: 20px;
+  color: #555;
+  font-size: 14px;
+}
+
+.login-form p button {
+  background: none;
+  border: none;
+  color: darkorange;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.login-form p button:hover {
+  text-decoration: underline;
+}
+
+.login-error {
+  color: red !important;
+  font-weight: bold;
+}
+
+/* Logged In */
+
+.logged-in {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+  border-top: 5px solid orange;
+}
+
+.logged-in h3 {
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.logged-in p {
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.logged-in button {
+  padding: 12px 30px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.logged-in button:hover {
+  background: #b02a37;
+}
+
+/* ============================= */
+/* PASSWORD FIELD AND EYE ICON */
+/* ============================= */
+
+.password-field {
+  position: relative;
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.login-form .password-field input {
+  width: 100%;
+  height: 48px;
+  padding: 14px 48px 14px 14px;
+  margin-bottom: 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.password-field input:focus {
+  border-color: orange;
+  outline: none;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45px;
+  height: 48px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent !important;
+  color: #555 !important;
+  border: none !important;
+  border-radius: 0 !important;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.password-toggle:hover {
+  background: transparent !important;
+  color: darkorange !important;
+}
+
+.password-toggle svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  pointer-events: none;
+}
+
+
+/* ============================= */
+/* RESPONSIVE NAVBAR */
+/* ============================= */
+
+.navbar {
+  width: 100%;
+  min-height: 80px;
+  padding: 15px 30px;
+  background: #222;
+  color: white;
+
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-title {
+  color: orange;
+  font-size: 24px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar-links li a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.navbar-links li a:hover {
+  color: orange;
+}
+
+.navbar .logout-btn {
+  position: static;
+  flex-shrink: 0;
+  width: auto;
+  height: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  padding: 6px 14px;
+  margin: 0;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.navbar .logout-btn:hover {
+  background: #b02a37;
+}
+
+/* TABLET AND MOBILE */
+
+@media screen and (max-width: 768px) {
+  .navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "title logout"
+      "links links";
+    gap: 12px;
+    padding: 12px 15px;
+  }
+
+  .navbar-title {
+    grid-area: title;
+    font-size: 19px;
+  }
+
+  .navbar-links {
+    grid-area: links;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .navbar-links li a {
+    font-size: 13px;
+  }
+
+  .navbar .logout-btn {
+    grid-area: logout;
+    justify-self: end;
+    height: 32px;
+    min-height: 32px;
+    max-height: 32px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .navbar-title {
+    font-size: 16px;
+  }
+
+  .navbar-links {
+    gap: 10px;
+  }
+
+  .navbar-links li a {
+    font-size: 12px;
+  }
+}
+
+/* Hide browser's default password reveal button */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+input::-webkit-credentials-auto-fill-button {
+  visibility: hidden;
+  display: none !important;
+}
+
+
+
+
+/* ========================================= */
+/* MOBILE RESPONSIVE DESIGN ONLY */
+/* DESKTOP DESIGN WILL NOT CHANGE */
+/* ========================================= */
+
+@media screen and (max-width: 768px) {
+
+  /* General */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Navbar */
+  .navbar {
+    width: 100%;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .navbar-title {
+    font-size: 18px;
+  }
+
+  .navbar-links {
+    width: 100%;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .navbar-links li a {
+    font-size: 13px;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 350px;
+    padding: 45px 18px;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* About */
+  .about {
+    padding: 40px 18px;
+  }
+
+  .about h2 {
+    font-size: 25px;
+  }
+
+  .about p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* Menu */
+  .menu {
+    padding: 40px 15px;
+  }
+
+  .menu > h2 {
+    font-size: 28px;
+    margin-bottom: 25px;
+  }
+
+  /* Search and category */
+  .search-box {
+    width: 100%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .search-box input,
+  .search-box select,
+  .search-box button {
+    width: 100%;
+    max-width: 400px;
+    min-height: 44px;
+  }
+
+  .available-filter {
+    margin: 20px 0;
+  }
+
+  /* Food cards */
+  .menu-container {
+    grid-template-columns: minmax(0, 320px);
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .menu-card {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px;
+  }
+
+  .menu-card img {
+    height: 190px;
+  }
+
+  .menu-card h3 {
+    font-size: 19px;
+  }
+
+  .menu-card p {
+    font-size: 14px;
+  }
+
+  /* Food details popup */
+  .food-modal {
+    padding: 12px !important;
+  }
+
+  .food-modal .food-modal-content {
+    max-width: 100% !important;
+    padding: 20px 15px !important;
+  }
+
+  .food-modal .food-modal-content img {
+    height: 190px !important;
+  }
+
+  /* Add food */
+  .add-food {
+    padding: 40px 15px;
+  }
+
+  .add-food h2 {
+    font-size: 26px;
+  }
+
+  .add-food form {
+    width: 100%;
+    padding: 22px 16px;
+  }
+
+  .add-food input:not([type="checkbox"]),
+  .add-food textarea {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 30px 15px 18px;
+  }
+
+  .footer h2 {
+    font-size: 23px;
+  }
+
+  .footer p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Login and registration */
+  .login-section {
+    min-height: 100vh;
+    padding: 30px 15px;
+    flex-direction: column;
+  }
+
+  .login-form {
+    width: 100%;
+    max-width: 400px;
+    padding: 25px 18px;
+  }
+
+  .login-form h2 {
+    font-size: 23px;
+  }
+
+  /* Back to top */
+  .back-to-top {
+    width: 40px;
+    height: 40px;
+    right: 15px;
+    bottom: 15px;
+    font-size: 22px;
+  }
+
+  /* Anchor spacing */
+  #home,
+  #menu,
+  #about,
+  #contact {
+    scroll-margin-top: 90px;
+  }
+}
+
+/* Small mobile screens */
+@media screen and (max-width: 380px) {
+
+  .navbar-title {
+    font-size: 15px;
+  }
+
+  .navbar-links {
+    gap: 9px;
+  }
+
+  .navbar-links li a {
+    font-size: 11px;
+  }
+
+  .navbar .logout-btn {
+    font-size: 11px;
+    padding: 5px 9px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+  }
+
+  .menu-card img {
+    height: 170px;
+  }
+
+  .login-form {
+    padding: 22px 14px;
+  }
+}
+
+
+@media screen and (max-width: 768px) {
+
+  .navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 10px;
+    min-height: 60px;
+  }
+
+  .navbar-title {
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  .navbar-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 9px;
+    width: auto;
+    flex-shrink: 1;
+  }
+
+  .navbar-links li a {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .navbar .logout-btn {
+    flex-shrink: 0;
+    font-size: 10px;
+    padding: 5px 8px;
+    height: 30px;
+    min-height: 30px;
+  }
+}
+
+@media screen and (max-width: 380px) {
+
+  .navbar {
+    gap: 5px;
+    padding: 8px 5px;
+  }
+
+  .navbar-title {
+    font-size: 11px;
+  }
+
+  .navbar-links {
+    gap: 6px;
+  }
+
+  .navbar-links li a {
+    font-size: 10px;
+  }
+
+  .navbar .logout-btn {
+    font-size: 9px;
+    padding: 4px 6px;
+  }
+}
