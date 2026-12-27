@@ -93,16 +93,17 @@ Java Full Stack Developer
 ## 📸 Project Screenshots
 
 ### 1. Login Page
-![Login Page](screenshots/Screenshot%202026-12-27%20125508.png)
+![Footer](screenshots/Screenshot%202026-12-27%20125735.png)
 
 ### 2. Home Page
-![Home Page](screenshots/Screenshot%202026-12-27%20125553.png)
+![Login Page](screenshots/Screenshot%202026-12-27%20125508.png)
 
 ### 3. Food Menu
-![Food Menu](screenshots/Screenshot%202026-12-27%20125626.png)
+![Home Page](screenshots/Screenshot%202026-12-27%20125553.png)
 
 ### 4. Add Food Form (Admin)
-![Add Food Form](screenshots/Screenshot%202026-12-27%20125657.png)
+![Food Menu](screenshots/Screenshot%202026-12-27%20125626.png)
 
 ### 5. Footer
-![Footer](screenshots/Screenshot%202026-12-27%20125735.png)
+![Add Food Form](screenshots/Screenshot%202026-12-27%20125657.png)
+
