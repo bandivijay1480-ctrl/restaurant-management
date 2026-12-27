@@ -9,6 +9,7 @@ function AddFood({
   authConfig
 }) {
 
+  const API_URL = import.meta.env.VITE_API_URL;
   const [selectedImage, setSelectedImage] = useState(null);
   const [uploading, setUploading] = useState(false);
 
@@ -74,10 +75,10 @@ function AddFood({
     setUploading(true);
 
     axios.post(
-      "http://localhost:8082/api/food/upload-image",
-      formData,
-      authConfig
-    )
+  `${API_URL}/api/food/upload-image`,
+  formData,
+  authConfig
+)
       .then((response) => {
 
         setFood((previousFood) => ({
@@ -151,10 +152,10 @@ function AddFood({
       }
 
       axios.put(
-        `http://localhost:8082/api/food/${selectedFood.id}`,
-        foodData,
-        authConfig
-      )
+  `${API_URL}/api/food/${selectedFood.id}`,
+  foodData,
+  authConfig
+)
         .then(() => {
 
           alert("Food updated successfully!");
@@ -189,10 +190,10 @@ function AddFood({
       }
 
       axios.post(
-        "http://localhost:8082/api/food",
-        foodData,
-        authConfig
-      )
+  `${API_URL}/api/food`,
+  foodData,
+  authConfig
+)
         .then(() => {
 
           alert("Food added successfully!");
@@ -296,7 +297,7 @@ function AddFood({
             <img
               src={
                 food.imageUrl.startsWith("/uploads/")
-                  ? `http://localhost:8082${food.imageUrl}`
+                  ? `${API_URL}${food.imageUrl}`
                   : food.imageUrl
               }
               alt="Food preview"

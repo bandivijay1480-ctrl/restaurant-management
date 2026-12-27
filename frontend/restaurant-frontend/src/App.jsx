@@ -43,7 +43,7 @@ function App() {
     setError(false);
 
     axios
-      .get("http://localhost:8082/api/food", authConfig)
+      .get(`${API_URL}/api/food`, authConfig)
       .then((response) => {
         setFoodItems(response.data);
       })
