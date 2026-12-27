@@ -38,8 +38,10 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
-                List.of("http://localhost:5173"));
+        configuration.setAllowedOrigins(List.of(
+                "http://localhost:5173",
+                "https://vijay-restaurant-frontend.onrender.com"
+        ));
 
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
@@ -85,7 +87,8 @@ public class SecurityConfig {
                     "/api/food/search",
                     "/api/food/category",
                     "/api/food/available",
-                    "/api/food/categories"
+                    "/api/food/categories",
+                    "/uploads/**"
                 ).permitAll()
 
                 // ADMIN can add food and upload images
