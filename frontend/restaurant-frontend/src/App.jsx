@@ -12,6 +12,7 @@ import AddFood from "./components/AddFood";
 import Register from "./components/Register";
 
 function App() {
+  const API_URL = import.meta.env.VITE_API_URL;
   const [showPassword, setShowPassword] = useState(false);
   const [foodItems, setFoodItems] = useState([]);
   const [selectedFood, setSelectedFood] = useState(null);
@@ -68,15 +69,15 @@ function App() {
     setLoginError("");
 
     try {
-      const response = await axios.get(
-        "http://localhost:8082/api/auth/me",
-        {
-          auth: {
-            username: username,
-            password: password
-          }
-        }
-      );
+  const response = await axios.get(
+    `${API_URL}/api/auth/me`,
+    {
+      auth: {
+        username: username,
+        password: password
+      }
+    }
+  );
 
       setCurrentUser({
         username: response.data.username,
