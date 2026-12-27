@@ -4,8 +4,7 @@ A full-stack Restaurant Menu Management System built using **React.js and Spring
 
 ## 🌐 Live Demo
 
-- **Frontend:** https://vijay-restaurant-frontend.onrender.com
-- **Backend API:** https://restaurant-management-hzj6.onrender.com
+ https://vijay-restaurant-frontend.onrender.com
 
 ## 🛠️ Technologies Used
 
