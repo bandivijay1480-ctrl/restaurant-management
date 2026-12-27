@@ -89,3 +89,20 @@ npm run dev
 Java Full Stack Developer
 
 - GitHub: https://github.com/bandivijay1480-ctrl
+
+## 📸 Project Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Home Page
+![Home Page](screenshots/home.png)
+
+### Food Menu
+![Food Menu](screenshots/menu.png)
+
+### Add Food (Admin)
+![Add Food](screenshots/add-food.png)
+
+### Footer
+![Footer](screenshots/footer.png)
